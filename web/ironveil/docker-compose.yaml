@@ -1,0 +1,155 @@
+services:
+  task:
+    image: ironveil
+    pull_policy: always
+    build: .
+    ports:
+      - ${PORT:-30001}:80
+    depends_on:
+      - frontend
+      - user_service
+      - node_exporter
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 12M
+        reservations:
+          cpus: '0.01'
+          memory: 8M
+
+  frontend:
+    build: ./app/frontend
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 24M
+        reservations:
+          cpus: '0.01'
+          memory: 16M
+
+  user_service:
+    build:
+      context: ./app
+      dockerfile: user_service/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://web1:web1@postgres:5432/web1
+      REDIS_URL: redis://redis:6379
+      FORWARDED_ALLOW_IPS: '*'
+      DOCS_ENABLED: 'true'
+      JWT_SECRET: c0d1797db32313b1a3cd6c355c1617bb6f4c08aa7d3d2c9201a02e8bc30943de
+      SERVICE_SECRET: 8d2b90f1a93255ad37c0729557ce240b72826807f3a9bf3943107a086d5e887a
+      SERVICE_NAME: user
+      SECURITY_SERVICE_URL: http://security_service:8000
+      FLAG_SERVICE_URL: http://flag_service:8000
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: wYj$$poND,927
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 112M
+        reservations:
+          cpus: '0.05'
+          memory: 80M
+
+  security_service:
+    build:
+      context: ./app
+      dockerfile: security_service/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://web1:web1@postgres:5432/web1
+      DOCS_ENABLED: 'true'
+      STARTUP_DELAY: '60'
+      SERVICE_SECRET: 8d2b90f1a93255ad37c0729557ce240b72826807f3a9bf3943107a086d5e887a
+      SERVICE_NAME: security
+      TOTP_ISSUER: CTF2026
+      ADMIN_USERNAME: admin
+      ADMIN_TOTP_SECRET: BJCMZVTUE4OQ75XRW5GKI7X2GVNRQ46M
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 112M
+        reservations:
+          cpus: '0.025'
+          memory: 80M
+
+  flag_service:
+    build:
+      context: ./app
+      dockerfile: flag_service/Dockerfile
+    environment:
+      DOCS_ENABLED: 'false'
+      SERVICE_SECRET: 8d2b90f1a93255ad37c0729557ce240b72826807f3a9bf3943107a086d5e887a
+      SERVICE_NAME: flag
+      FLAG: SSL_CTF{f41l_0p3n_m34ns_f41l_0wn3d}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 64M
+        reservations:
+          cpus: '0.01'
+          memory: 48M
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: web1
+      POSTGRES_PASSWORD: web1
+      POSTGRES_DB: web1
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U web1"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
+        reservations:
+          cpus: '0.025'
+          memory: 64M
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.025'
+          memory: 12M
+        reservations:
+          cpus: '0.01'
+          memory: 8M
+
+  node_exporter:
+    build: ./app/node_exporter
+    command:
+      - --collector.textfile.directory=/textfile
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 24M
+        reservations:
+          cpus: '0.01'
+          memory: 16M

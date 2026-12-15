@@ -1,0 +1,89 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lightA,
+.lightB {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.lightA {
+  width: 46vw;
+  height: 46vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: var(--accent);
+  opacity: 0.16;
+  animation: driftA 26s ease-in-out infinite alternate;
+}
+
+.lightB {
+  width: 34vw;
+  height: 34vw;
+  max-width: 520px;
+  max-height: 520px;
+  background: var(--text);
+  opacity: 0.06;
+  animation: driftB 32s ease-in-out infinite alternate;
+}
+
+.hero .lightA {
+  top: 8%;
+  right: 4%;
+}
+
+.hero .lightB {
+  top: 40%;
+  right: 30%;
+}
+
+.side .lightA {
+  top: 10%;
+  right: 0;
+}
+
+.side .lightB {
+  bottom: -10%;
+  right: 30%;
+}
+
+@keyframes driftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12vw, 8vh, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-4vw, 18vh, 0) scale(0.95);
+  }
+}
+
+@keyframes driftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(14vw, -12vh, 0) scale(1.2);
+  }
+}
+
+[data-theme='light'] .lightA {
+  opacity: 0.22;
+}
+
+[data-theme='light'] .lightB {
+  opacity: 0.05;
+}
+
+.still .lightA,
+.still .lightB {
+  animation: none;
+}

@@ -1,0 +1,22 @@
+name: PDNSW
+author: "elenoalf"
+category: crypto
+description: |-
+  Формат флага: `SSL_CTF{...}`.
+
+  ---
+
+  Flag format: `SSL_CTF{...}`.
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+flags:
+    - SSL_CTF{tw0_b4ckups_1_p0ly_gcd_0_s3cr3ts_l3ft}
+
+version: "1.0"

@@ -1,0 +1,29 @@
+name: "Some Glowies here"
+author: "samovarchikk"
+category: forensics
+description: |-
+  Этот сетевой обмен заинтересовал не только нас. Что здесь происходит?
+
+  ---
+
+  We aren't the only ones interested in this network exchange. What's going on here?
+
+
+
+
+value: 1000
+type: dynamic
+
+flags:
+  - type: static
+    content: "SSL_CTF{t3rry_54y5_n0_70_r1n6_3}"
+    data: case_sensitive
+
+state: hidden
+version: "0.1"
+
+extra:
+  initial: 1000
+  minimum: 100
+  decay: 80
+  function: logarithmic

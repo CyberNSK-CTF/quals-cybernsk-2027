@@ -1,0 +1,33 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+.icon {
+  display: flex;
+  margin-bottom: var(--space-4);
+  color: var(--text-subtle);
+}
+
+.icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.description {
+  max-width: 380px;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.action {
+  margin-top: var(--space-5);
+}

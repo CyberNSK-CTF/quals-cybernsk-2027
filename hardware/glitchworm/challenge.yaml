@@ -1,0 +1,26 @@
+name: "GlitchWorm"
+author: "bhop_dynasty"
+category: hardware
+description: |-
+  Ночь, лаборатория, осциллограф без этикетки. Кажется, на столе осталось кое-что интересное.
+
+  ---
+
+  It's night in the lab, and there's an unlabeled oscilloscope. Someone seems to have left something interesting on the bench.
+
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20005"
+
+flags:
+    - ssl_ctf{gl1tch_w0rm_pwn3d_th3_s3cur3_3l3m3nt}
+    - SSL_CTF{gl1tch_w0rm_pwn3d_th3_s3cur3_3l3m3nt}
+
+version: "0.1"

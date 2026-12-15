@@ -1,0 +1,121 @@
+version: '3.8'
+services:
+  task:
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-the-last-export-task@sha256:584b74d2d5e1e23edc89c308aecc5b9b7639973a98a21c2c9f2b5a4cb2aabd94
+    init: true
+    environment:
+      PLAYER_USERNAME: ${PLAYER_USERNAME:-player}
+      PLAYER_PASSWORD: ${PLAYER_PASSWORD:-checkpoint}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      RENDERER_URL: http://renderer:8090/render
+      ARCHIVE_REVIEW_URL: http://archive-reviewer:8091/review
+      RESTORE_TICKET_FILE: /run/secrets/restore-ticket
+      FLAG_FILE: /run/secrets/flag
+    secrets:
+    - flag
+    - restore-ticket
+    volumes:
+    - checkpoint-state-v2:/data
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 16777216
+        mode: 1023
+    networks:
+    - player
+    - checkpoint-private
+    - archive-review-private
+    read_only: true
+    cap_drop:
+    - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 96M
+        reservations:
+          cpus: '0.025'
+          memory: 64M
+  renderer:
+    init: true
+    environment:
+      WORKER_RESTORE_URL: http://task:8080/internal/worker/restore
+      WORKER_RESTORE_TICKET_FILE: /run/secrets/restore-ticket
+    secrets:
+    - restore-ticket
+    networks:
+    - checkpoint-private
+    read_only: true
+    cap_drop:
+    - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
+        reservations:
+          cpus: '0.01'
+          memory: 32M
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz',
+        timeout=2)
+      interval: 5s
+      timeout: 10s
+      start_period: 5s
+      retries: 6
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-the-last-export-renderer@sha256:cdb6e6b35db0e54eb54e9be07b556fcdafb71785b3b3401dd7c06fd8a4ef9ea0
+    volumes:
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 16777216
+        mode: 1023
+  archive-reviewer:
+    init: true
+    networks:
+    - archive-review-private
+    read_only: true
+    cap_drop:
+    - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 48M
+        reservations:
+          cpus: '0.01'
+          memory: 16M
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - const h=require('node:http');const r=h.get('http://127.0.0.1:8091/healthz');r.on('response',x=>process.exit(x.statusCode===200?0:1));r.on('error',()=>process.exit(1))
+      interval: 5s
+      timeout: 3s
+      start_period: 5s
+      retries: 6
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-the-last-export-archive-reviewer@sha256:5ae07b168734612713bc852d8e7fc977d6e518c6c1c1dc6296d4baa49b715e62
+    volumes:
+    - type: tmpfs
+      target: /tmp
+      tmpfs:
+        size: 8388608
+        mode: 1023
+secrets:
+  flag:
+    file: ./app/flag.txt
+  restore-ticket:
+    file: ./app/restore-ticket.txt
+volumes:
+  checkpoint-state-v2: null
+networks:
+  player: null
+  checkpoint-private:
+    internal: true
+  archive-review-private:
+    internal: true

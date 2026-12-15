@@ -1,0 +1,33 @@
+name: "hello"
+author: "Dizzzskak"
+category: hardware
+description: |-
+  Спящий ноутбук, зашифрованный диск и забытый Windows Hello PIN. С возвращением!
+
+  ---
+
+  A sleeping laptop, an encrypted drive, and a forgotten Windows Hello PIN. Welcome back!
+
+value: 1000
+type: dynamic
+
+protocol: tcp
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20017"
+
+solution:
+  path: writeup.md
+  state: hidden
+
+flags:
+  - SSL_CTF{HelloAgain_@nt1_h@mm3r_byp@55_0n_rpmc!}
+
+state: hidden
+
+version: "0.3"

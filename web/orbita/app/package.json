@@ -1,0 +1,20 @@
+{
+  "name": "orbita-gsaas",
+  "version": "3.2.0",
+  "private": true,
+  "description": "ОРБИТА — Ground Station as a Service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.7.0",
+    "@tabler/core": "1.7.4",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "satellite.js": "^7.1.0"
+  }
+}

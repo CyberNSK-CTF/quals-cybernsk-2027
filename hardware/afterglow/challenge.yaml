@@ -1,0 +1,31 @@
+name: "Afterglow"
+author: "bhop_dynasty"
+category: hardware
+description: |-
+  Радиолокационная станция РЛС-4 выведена из эксплуатации. Перед списанием оператор заметил на индикаторе кругового обзора странное: точки, пляшущие вне всякой логики отметок цели. Покадровые снимки и простое наложение кадров дают только шум.
+
+  Экран старой электронно-лучевой трубки помнит дольше, чем живёт кадр, — а у люминофора P7, как известно, два слоя, и второй загорается не от каждого луча.
+
+  К записи приложены формат и справочник по люминофору P7.
+
+  ---
+
+  The RLS-4 radar station has been decommissioned. Before it shut down, an operator noticed something odd on the radar scope: dots that moved nothing like ordinary target returns. Individual frames and simple frame overlays show only noise.
+
+  An old cathode-ray tube remembers longer than a single frame lasts. P7 phosphor has two layers, and the second doesn't light up on every beam hit.
+
+  The recording includes the data format and a reference on P7 phosphor.
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+flags:
+    - ssl_ctf{l0ng_p7_4ft3rgl0w}
+    - SSL_CTF{l0nG_p7_4ft3rGl0W}
+
+version: "0.1"

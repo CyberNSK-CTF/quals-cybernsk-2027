@@ -1,0 +1,25 @@
+[project]
+name = "flag-service"
+version = "0.1.0"
+description = "CTF2026 FlagService"
+authors = [
+    {name = "Martoy2",email = "alexdobrinovad@gmail.com"}
+]
+requires-python = ">=3.14,<4.0"
+dependencies = [
+    "fastapi (>=0.158.1,<0.159.0)",
+    "uvicorn[standard] (>=0.54.0,<0.55.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "pydantic (>=2.14.1,<3.0.0)",
+    "auth-lib"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.dependencies]
+auth-lib = {path = "../libs/auth_lib", develop = true}
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

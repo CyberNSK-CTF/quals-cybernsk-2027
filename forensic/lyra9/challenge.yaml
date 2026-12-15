@@ -1,0 +1,21 @@
+name: Лира-9
+author: kir1_t
+category: forensics
+description: |-
+  Судно «Лира-9» потеряло связь перед эвакуацией. Последний пакет так и не дошёл до адресата.
+
+  ---
+
+  The ship Lyra-9 lost contact before evacuation. Its last packet never reached its destination.
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+- SSL_CTF{two_roots_one_last_signal}
+version: '0.1'

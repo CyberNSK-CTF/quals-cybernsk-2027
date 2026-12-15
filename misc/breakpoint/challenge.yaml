@@ -1,0 +1,25 @@
+name: "Breakpoint"
+author: "Данил"
+category: misc
+description: |-
+  Линия перегрузчика K-17 встала с грузом. Смена ждёт, пока кто-нибудь разберётся с пультом.
+
+  ---
+
+  The K-17 cargo transfer line has stopped with a load on board. The shift is waiting for someone to sort out the controls.
+
+value: 1000
+type: dynamic
+protocol: http
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+connection_info: "Test Bench (Windows): http://task.sslctf.ru:20010"
+solution: writeup.md
+flags:
+  - "SSL_CTF{k17_phase_witness_8f3a2d61}"
+version: "0.1"
+state: hidden

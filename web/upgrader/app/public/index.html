@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Upgrader — CS2 item upgrades</title>
+  <link rel="icon" href="/assets/chevron.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/ui.min.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-chevron" viewBox="0 0 20 20"><path d="m3 9 7-6 7 6v4l-7-6-7 6zM3 15l7-6 7 6v4l-7-6-7 6z" fill="currentColor"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6l2-8z" fill="currentColor"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12-1c1.5 2 1.5 6 0 8m3-10c2.5 3 2.5 9 0 12"/></symbol>
+    <symbol id="icon-gear" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="m21 9-2-.5-.8-2 .9-1.7-2-2-1.9.9-2-.8L13 1h-2l-.5 2-2 .8-1.8-.9-2 2 .9 1.8-.8 2L3 9v4l2 .5.8 2-.9 1.8 2 2 1.8-.9 2 .8.5 2h2l.5-2 2-.8 1.8.9 2-2-.9-1.8.8-2L21 13z"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="icon-sort" viewBox="0 0 24 24"><path d="m8 10 4-5 4 5m-8 4 4 5 4-5"/></symbol>
+    <symbol id="icon-shop" viewBox="0 0 24 24"><path d="M5 10h14v10H5zM3 10l2-6h14l2 6M10 20v-5h4v5M3 10h18"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-6l-4 4v-4H4z"/><path d="M8 10h8"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M4 6h15v13H4zM4 6l12-3v3m3 5h2v4h-5v-4z"/></symbol>
+    <symbol id="icon-coin" viewBox="0 0 20 20"><path d="M5 2h10l4 7-4 8H5L1 9z" fill="currentColor" stroke="none"/><path d="m6 10 4-3 4 3m-8 3 4-3 4 3" stroke="#302700" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="site-logo wordmark" href="/en" aria-label="Upgrader home"><img src="/assets/logo.svg" alt=""><span>UPGRADER</span></a>
+    <div class="site-stats" aria-label="Activity">
+      <div><img src="/assets/online.svg" alt=""><span><small>Live drops</small><strong id="feed-connection">Connecting</strong></span></div>
+      <div class="stat-upgrades"><svg class="icon"><use href="#icon-chevron"/></svg><span><small>Upgrades</small><strong id="upgrade-total">0</strong></span></div>
+    </div>
+    <nav class="topnav" aria-label="Game mode">
+      <button class="nav-button" type="button" data-open="battle-dialog">Battle</button>
+      <a class="nav-button selected" href="/en" aria-current="page">Upgrade</a>
+      <a class="nav-button" href="/top-players">Top players</a>
+    </nav>
+    <div class="account">
+      <span id="wallet-wrap" class="wallet" hidden><span id="wallet">0.00</span><svg class="icon"><use href="#icon-coin"/></svg></span>
+      <button id="balance-button" type="button" class="account-button" data-open="balance-dialog" hidden><svg class="icon"><use href="#icon-wallet"/></svg><span>Balance</span></button>
+      <button id="profile-button" type="button" class="profile-button account-profile" data-open="creator-dialog" aria-label="Profile" hidden><svg class="icon"><use href="#icon-user"/></svg><span id="account-name"></span></button>
+      <button id="sign-in" type="button" class="account-button" data-open="auth-dialog">Sign in</button>
+    </div>
+  </header>
+
+  <aside class="live-feed" aria-label="Recent upgrades">
+    <button class="battle-banner" type="button" data-open="battle-dialog">
+      <span>Upgrade <br><b>Battle</b></span>
+      <span class="vs-mark" aria-hidden="true">VS</span>
+    </button>
+    <div id="feed" class="feed-items"></div>
+    <p id="feed-status" class="feed-status" role="status">Connecting to live drops…</p>
+  </aside>
+
+  <main class="page">
+    <h1 class="game-logo wordmark"><img src="/assets/logo.svg" alt=""><span>UPGRADER</span></h1>
+    <section id="board" class="station" aria-label="Upgrade">
+      <div class="game-tools" aria-label="Upgrade preferences">
+        <button type="button" class="icon-button tool-info" data-open="info-dialog" aria-label="How it works"><svg class="icon"><use href="#icon-info"/></svg></button>
+        <button id="sound" type="button" class="icon-button tool-sound" aria-label="Sound" aria-pressed="true"><svg class="icon"><use href="#icon-volume"/></svg></button>
+        <button id="fast" type="button" class="icon-button tool-fast" aria-label="Fast animation" aria-pressed="false"><svg class="icon"><use href="#icon-bolt"/></svg></button>
+        <button type="button" class="icon-button tool-settings" data-open="settings-dialog" aria-label="Settings"><svg class="icon"><use href="#icon-gear"/></svg></button>
+      </div>
+      <div id="source-slot" class="slot source-slot">
+        <div class="slot-heading">
+          <strong>Select items or items and balance to use</strong>
+          <small>You can select multiple items</small>
+        </div>
+        <div class="slot-art" aria-hidden="true"></div>
+        <div id="selected-source" class="selected-items" hidden></div>
+      </div>
+
+      <div class="wheel">
+        <div class="wheel-face" id="wheel-face">
+          <div class="wheel-ring" aria-hidden="true"></div>
+          <div class="wheel-outline" aria-hidden="true"></div>
+          <div class="wheel-flare" aria-hidden="true"></div>
+          <div class="wheel-needle" aria-hidden="true"><span></span></div>
+          <span class="wheel-mark north" aria-hidden="true">100%</span>
+          <span class="wheel-mark east" aria-hidden="true">50%</span>
+          <span class="wheel-mark south" aria-hidden="true">0%</span>
+          <span class="wheel-mark west" aria-hidden="true">50%</span>
+          <img class="wheel-brand" src="/assets/logo.svg" alt="">
+          <div class="wheel-reading" aria-hidden="true">
+            <strong id="chance">50.00%</strong>
+            <span id="chance-label">medium chance</span>
+          </div>
+          <div id="status" class="sr-only" role="status"></div>
+        </div>
+      </div>
+
+      <div id="target-slot" class="slot target-slot">
+        <div class="slot-heading"><strong>Select item for upgrade</strong></div>
+        <div class="slot-art" aria-hidden="true"></div>
+        <div id="selected-target" class="selected-items" hidden></div>
+      </div>
+
+      <div class="balance-control">
+        <label for="balance-slider">Balance amount</label>
+        <span><output id="stake" for="balance-slider">0.00</output><svg class="icon"><use href="#icon-coin"/></svg></span>
+        <small id="balance-max">(max 0.00)</small>
+        <input id="balance-slider" type="range" min="0" max="0" value="0" step="1" disabled>
+      </div>
+
+      <div class="upgrade-controls">
+        <button id="upgrade" class="primary" type="button" aria-label="Upgrade" disabled><svg class="icon"><use href="#icon-chevron"/></svg><span id="upgrade-label">Improve</span></button>
+        <button id="reset" class="primary" type="button" hidden>Try again</button>
+        <button id="view-flag" class="primary" type="button" hidden>View flag</button>
+      </div>
+
+      <div class="presets" aria-label="Target presets">
+        <button type="button" data-multiple="2">x2</button>
+        <button type="button" data-multiple="4">x4</button>
+        <button type="button" data-multiple="8">x8</button>
+        <button type="button" data-chance="35">35%</button>
+        <button type="button" data-chance="55">55%</button>
+        <button type="button" data-chance="75">75%</button>
+        <button type="button" class="icon-button" data-open="settings-dialog" aria-label="Upgrade settings"><svg class="icon"><use href="#icon-gear"/></svg></button>
+      </div>
+    </section>
+
+    <p id="round-message" class="round-message" role="alert" hidden></p>
+    <section class="skins" aria-label="Select items">
+      <div class="skin-panel">
+        <div class="panel-top">
+          <div class="panel-tabs" aria-label="Source of skins">
+            <button type="button" id="inventory-tab" aria-label="My skins" aria-pressed="true"><svg class="icon"><use href="#icon-chevron"/></svg></button>
+            <button type="button" id="shop-tab" aria-label="Shop" aria-pressed="false"><svg class="icon"><use href="#icon-shop"/></svg></button>
+          </div>
+          <h2 id="inventory-heading">My inventory</h2>
+        </div>
+        <div id="inventory" class="skin-grid"></div>
+        <div class="inventory-actions"><button id="sell-selected" class="text-button" type="button" hidden>Sell selected</button></div>
+      </div>
+
+      <div class="skin-panel">
+        <div class="panel-top">
+          <h2><svg class="icon"><use href="#icon-chevron"/></svg> Upgrade for</h2>
+          <div class="filters">
+            <button class="icon-button sort-button" id="sort" type="button" aria-label="Sort by ascending price" aria-pressed="false"><svg class="icon"><use href="#icon-sort"/></svg></button>
+            <input id="skin-search" type="search" placeholder="Search" aria-label="Search target skins">
+            <input id="min-price" type="number" min="0" step="0.01" placeholder="From" aria-label="Minimum target price">
+            <input id="max-price" type="number" min="0" step="0.01" placeholder="To" aria-label="Maximum target price">
+            <button id="search-button" class="icon-button" type="button" aria-label="Search skins"><svg class="icon"><use href="#icon-search"/></svg></button>
+          </div>
+        </div>
+        <div id="catalog" class="skin-grid"></div>
+        <nav id="catalog-pagination" class="catalog-pagination" aria-label="Catalog pages"></nav>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wordmark"><img src="/assets/logo.svg" alt=""><span>UPGRADER</span></div>
+      <span>CTF practice instance · Demo items only</span>
+      <button type="button" class="text-button" data-open="creator-dialog">Creator program</button>
+      <button type="button" class="text-button" data-open="info-dialog">How it works</button>
+    </footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile game menu">
+    <button type="button" data-open="creator-dialog"><svg class="icon"><use href="#icon-user"/></svg>Profile</button>
+    <button type="button" data-open="battle-dialog"><span class="vs-mark" aria-hidden="true">VS</span>Battle</button>
+    <a href="/en" aria-current="page"><svg class="icon"><use href="#icon-chevron"/></svg>Upgrade</a>
+  </nav>
+  <button type="button" class="chat-button" data-open="chat-dialog" aria-label="Open stream chat"><svg class="icon"><use href="#icon-chat"/></svg></button>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-head"><h2 id="auth-title">Sign in</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content">
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-auth-mode="login">Sign in</button>
+        <button id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="auth-form" data-auth-mode="register">Register</button>
+      </div>
+      <p id="registration-credit" class="registration-credit" hidden>Get 500.00 credits when you create an account</p>
+      <form id="auth-form" class="auth-form" novalidate>
+        <label for="auth-username">Username</label>
+        <input id="auth-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" aria-describedby="username-hint" required>
+        <small id="username-hint">3–24 letters, numbers, underscores or hyphens</small>
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+        <p id="auth-message" class="auth-message" role="alert" hidden></p>
+        <button id="auth-submit" type="submit" class="primary">Sign in</button>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="purchase-dialog" aria-labelledby="purchase-title">
+    <div class="dialog-head"><h2 id="purchase-title">Buy skin</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content">
+      <img id="purchase-image" class="purchase-image" alt="">
+      <h3 id="purchase-name" class="purchase-name"></h3>
+      <div class="application-row"><span>Price</span><strong id="purchase-price"></strong></div>
+      <div class="application-row"><span>Your balance</span><strong id="purchase-balance"></strong></div>
+      <p id="purchase-message" class="auth-message" role="alert" hidden></p>
+      <button id="purchase-confirm" class="primary" type="button">Buy</button>
+    </div>
+  </dialog>
+  <dialog id="reward-dialog" aria-labelledby="reward-title">
+    <div class="dialog-head"><h2 id="reward-title">flag</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content">
+      <p id="reward-message" role="status">Loading flag image…</p>
+      <img id="flag-image" alt="Your CTF flag">
+    </div>
+  </dialog>
+  <dialog id="creator-dialog" data-broadcast-status="/api/studio/round">
+    <div class="dialog-head"><h2>Profile</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content">
+      <div class="application-row"><span>Username</span><strong id="profile-name"></strong></div>
+      <div class="application-row"><span>Account role</span><strong id="role">player</strong></div>
+      <div class="application-row"><span>Account activity</span><button id="check" type="button" disabled>Refresh</button></div>
+      <p id="application" role="status"></p>
+      <div class="profile-links">
+        <a href="/api/creators/framebyfox" target="_blank" rel="noopener">FrameByFox ↗</a>
+        <a href="/api/creators/admin" target="_blank" rel="noopener">Trust &amp; Safety ↗</a>
+        <a id="sponsor" target="_blank" rel="noopener" hidden>Backstage ↗</a>
+      </div>
+      <div class="profile-actions"><button type="button" class="text-button" data-open="channel-dialog">Creator application</button></div>
+      <div class="profile-reward"><button id="profile-flag" type="button" class="text-button" hidden>View flag</button></div>
+      <div class="profile-actions"><button id="logout" type="button" class="text-button">Sign out</button></div>
+    </div>
+  </dialog>
+  <dialog id="channel-dialog" aria-labelledby="channel-title">
+    <div class="dialog-head"><h2 id="channel-title">Creator program</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content">
+      <p>Apply to broadcast your own upgrades. Channel activity is reviewed before creator access is granted.</p>
+      <p id="workflow-status" role="status"></p>
+      <div class="workflow-actions">
+        <button id="workflow-create" type="button" class="text-button">Create application</button>
+        <button id="workflow-submit" type="button" class="text-button">Submit review</button>
+      </div>
+      <p>FrameByFox is live in the stream chat. Viewing a channel broadcast records activity for your application.</p>
+    </div>
+  </dialog>
+  <dialog id="chat-dialog">
+    <div class="dialog-head"><h2>Stream chat</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content">
+      <p><strong>dustside</strong> FrameByFox hit another knife on the first try</p>
+      <p><strong>skybox</strong> FrameByFox is live again.</p>
+      <button id="join-broadcast" type="button" class="text-button">Watch live broadcast</button>
+      <button type="button" class="text-button" data-open="creator-dialog">Creator program ↗</button>
+    </div>
+  </dialog>
+  <dialog id="balance-dialog">
+    <div class="dialog-head"><h2>Demo balance</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content"><p>Your account receives 500.00 credits when you register. Use the balance slider to add credits to an upgrade.</p></div>
+  </dialog>
+  <dialog id="battle-dialog">
+    <div class="dialog-head"><h2>Upgrade Battle</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content"><p>This round takes place in the Upgrade lobby.</p></div>
+  </dialog>
+  <dialog id="info-dialog">
+    <div class="dialog-head"><h2>How it works</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content"><p>Select skins or use credits from your balance. Choose a target item, then select Improve. If you win, the target item goes to your inventory. If you lose, you lose the skins and credits you staked.</p></div>
+  </dialog>
+  <dialog id="settings-dialog">
+    <div class="dialog-head"><h2>Upgrade settings</h2><form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form></div>
+    <div class="dialog-content"><label class="application-row">Spin direction <select id="direction"><option value="normal">Clockwise</option><option value="reverse">Counterclockwise</option></select></label></div>
+  </dialog>
+</body>
+</html>

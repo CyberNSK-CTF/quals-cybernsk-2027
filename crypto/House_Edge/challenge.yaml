@@ -1,0 +1,25 @@
+name: "House Edge"
+author: "_Evgen_"
+category: crypto
+description: |-
+  FORTUNA DRAW SYSTEMS приглашает испытать удачу. Говорят, казино всегда в плюсе.
+
+  ---
+
+  FORTUNA DRAW SYSTEMS invites you to try your luck. They say the house always wins.
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20003"
+flags:
+
+  - type: static
+    content: "SSL_CTF{r3l04d_wr1t35_7h3_r3g1573r5_0n_7h3_bu5}"
+    data: case_sensitive
+version: "0.4"

@@ -1,0 +1,52 @@
+.root {
+  padding-block: var(--space-12);
+  background: var(--bg-elevated);
+}
+
+.caption {
+  margin-bottom: var(--space-8);
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: clamp(40px, 6vw, 88px);
+  width: max-content;
+  padding: 0;
+  list-style: none;
+  animation: marquee 45s linear infinite;
+}
+
+.root:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - clamp(20px, 3vw, 44px)));
+  }
+}
+
+.item {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-subtle);
+  white-space: nowrap;
+  transition: color var(--dur-3) ease;
+}
+
+.item:hover {
+  color: var(--text);
+}

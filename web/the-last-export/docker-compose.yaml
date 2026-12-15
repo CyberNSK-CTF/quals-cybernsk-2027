@@ -1,0 +1,135 @@
+services:
+  task:
+    image: the-last-export
+    pull_policy: build
+    build:
+      context: .
+      target: runtime
+    depends_on:
+      renderer:
+        condition: service_healthy
+      archive-reviewer:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PLAYER_USERNAME: ${PLAYER_USERNAME:-player}
+      PLAYER_PASSWORD: ${PLAYER_PASSWORD:-checkpoint}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      RENDERER_URL: http://renderer:8090/render
+      ARCHIVE_REVIEW_URL: http://archive-reviewer:8091/review
+      RESTORE_TICKET_FILE: /run/secrets/restore-ticket
+      FLAG_FILE: /run/secrets/flag
+    secrets:
+      - flag
+      - restore-ticket
+    volumes:
+      - checkpoint-state-v2:/data
+    networks:
+      - player
+      - checkpoint-private
+      - archive-review-private
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 96M
+          pids: 64
+        reservations:
+          cpus: '0.025'
+          memory: 64M
+
+  renderer:
+    build:
+      context: .
+      target: renderer
+    init: true
+    restart: unless-stopped
+    environment:
+      WORKER_RESTORE_URL: http://task:8080/internal/worker/restore
+      WORKER_RESTORE_TICKET_FILE: /run/secrets/restore-ticket
+    secrets:
+      - restore-ticket
+    networks:
+      - checkpoint-private
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
+          pids: 32
+        reservations:
+          cpus: '0.01'
+          memory: 32M
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 10s
+      start_period: 5s
+      retries: 6
+
+  archive-reviewer:
+    build:
+      context: ./app/archive-reviewer
+    init: true
+    restart: unless-stopped
+    networks:
+      - archive-review-private
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 48M
+          pids: 32
+        reservations:
+          cpus: '0.01'
+          memory: 16M
+    healthcheck:
+      test: ["CMD", "node", "-e", "const h=require('node:http');const r=h.get('http://127.0.0.1:8091/healthz');r.on('response',x=>process.exit(x.statusCode===200?0:1));r.on('error',()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      start_period: 5s
+      retries: 6
+
+secrets:
+  flag:
+    file: ${FLAG_FILE:-./app/flag.txt}
+  restore-ticket:
+    file: ${RESTORE_TICKET_SOURCE:-./app/restore-ticket.txt}
+
+volumes:
+  checkpoint-state-v2:
+
+networks:
+  player:
+  checkpoint-private:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  archive-review-private:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated

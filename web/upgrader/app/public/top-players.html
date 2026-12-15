@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Top players — Upgrader</title>
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body class="leaderboard-page">
+  <header class="topbar">
+    <a class="wordmark" href="/en"><img src="/assets/logo.svg" alt=""><span>UPGRADER</span></a>
+    <nav class="topnav" aria-label="Game mode">
+      <a class="nav-button" href="/en">Upgrade</a>
+      <a class="nav-button selected" href="/top-players" aria-current="page">Top players</a>
+    </nav>
+  </header>
+  <main class="leaderboard-main">
+    <section class="leaderboard-hero">
+      <p class="eyebrow">LIVE RANKING</p>
+      <h1>Top players</h1>
+      <p>Ranked by the total value of successful upgrades.</p>
+      <button id="refresh-leaderboard" class="primary leaderboard-refresh" type="button">Refresh</button>
+    </section>
+    <section class="leaderboard-table-wrap" aria-labelledby="ranking-heading">
+      <div class="leaderboard-table-head"><h2 id="ranking-heading">Leaderboard</h2><span id="leaderboard-status" role="status">Loading…</span></div>
+      <ol id="leaderboard-list" class="leaderboard-list leaderboard-table"><li>Loading…</li></ol>
+    </section>
+  </main>
+  <script src="/top-players.js"></script>
+</body>
+</html>

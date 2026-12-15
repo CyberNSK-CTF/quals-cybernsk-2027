@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Inverse solver for baby-rev. Stdlib only."""
+
+PERM = [3, 10, 17, 4, 11, 18, 5, 12, 19, 6,
+        13, 0, 7, 14, 1, 8, 15, 2, 9, 16]
+KEY = [0x5a, 0x13, 0xc7, 0x2e, 0x91, 0x44, 0x0b, 0xf2]
+ADDV = [0x1d, 0x53, 0x07, 0x6b, 0x2f]
+TARGET = [0x22, 0xb4, 0xfe, 0xd8, 0x2b, 0x53, 0xb2, 0x8e, 0x92, 0x84,
+          0xd0, 0xd0, 0xf1, 0xe2, 0x87, 0x9f, 0x91, 0x66, 0x5f, 0x85]
+
+
+def solve():
+    out = [0] * len(TARGET)
+    for i in range(len(TARGET)):
+
+        v = ((TARGET[i] - ADDV[i % 5]) & 0xff) ^ KEY[i % 8]
+        out[PERM[i]] = v
+    return bytes(out).decode("latin-1")
+
+
+if __name__ == "__main__":
+    print(solve())

@@ -1,0 +1,67 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.trigger:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.triggerName {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
+
+.chevron {
+  color: var(--text-subtle);
+  transition: transform var(--dur-2) var(--ease-out-quart);
+}
+
+.chevron[data-open='true'] {
+  transform: rotate(180deg);
+}
+
+.header {
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  font-size: var(--text-xs);
+  color: var(--text-subtle);
+}
+
+@media (max-width: 640px) {
+  .triggerName {
+    display: none;
+  }
+}
+
+.compactTrigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  transition: background-color 150ms ease;
+}
+
+.compactTrigger:hover {
+  background: var(--surface-2);
+}

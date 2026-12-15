@@ -1,0 +1,115 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.required {
+  margin-left: 2px;
+  color: var(--text-subtle);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .control:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.control:focus-within {
+  border-color: var(--text-muted);
+  background: var(--surface);
+}
+
+.invalid,
+.invalid:hover,
+.invalid:focus-within {
+  border-color: var(--danger);
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding-inline: var(--space-4);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-md);
+  color: var(--text);
+}
+
+.input::placeholder {
+  color: var(--text-subtle);
+}
+
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  transition: background-color 9999s ease-out 0s;
+}
+
+.withLeft {
+  padding-left: 44px;
+}
+
+.withRight {
+  padding-right: 48px;
+}
+
+.leftIcon {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  color: var(--text-subtle);
+  pointer-events: none;
+}
+
+.leftIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.reveal {
+  position: absolute;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.reveal:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.hint,
+.error {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.hint {
+  color: var(--text-subtle);
+}
+
+.error {
+  color: var(--danger);
+}

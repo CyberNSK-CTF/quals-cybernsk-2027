@@ -1,0 +1,28 @@
+name: "Timelock"
+author: "bhop_dynasty"
+category: pwn
+description: |-
+  Сервис для хранения заметок с кастомным менеджером памяти. 15 команд, но не все из них то, чем кажутся.
+
+  Флаг в /flag.txt
+
+  ---
+
+  A note storage service with a custom memory manager. It has 15 commands, but some aren't what they seem.
+
+  The flag is in `/flag.txt`.
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20009"
+
+flags:
+    - SSL_CTF{sl4b_m3t4d4t4_0ut_0f_b4nd_0v3rfl0w}
+
+version: "0.1"

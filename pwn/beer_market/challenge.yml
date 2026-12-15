@@ -1,0 +1,31 @@
+name: "beer_market"
+author: "@jacuteglinomes"
+category: pwn
+description: |-
+  Ограбь этот ларёк
+
+  Создатель таска: @jacuteglinomes
+
+  ---
+
+  Rob this beer stand.
+value: 1000
+type: dynamic_docker
+state: hidden
+
+
+extra:
+    docker_image: stack:beer-market
+    redirect_type: direct
+    redirect_port: 9103
+    dynamic_score: 1
+    initial: 1000
+    decay: 80
+    minimum: 100
+
+connection_info: ""
+
+flags:
+    - SSL_CTF{fr4nz1sk4n3r_15_t0p_b33r}
+
+version: "0.1"

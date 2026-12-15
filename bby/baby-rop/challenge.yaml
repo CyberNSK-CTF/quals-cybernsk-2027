@@ -1,0 +1,25 @@
+name: "baby-rop"
+author: "baby-line"
+category: bby
+description: |-
+  Консоль «relay 8» запрашивает токен для доступа. Пропустит?
+
+  ---
+
+  The relay 8 console wants an access token. Will it let you in?
+
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20002"
+
+flags:
+    - SSL_CTF{c4ll1ngc0nv3nt10n}
+
+version: "0.1"

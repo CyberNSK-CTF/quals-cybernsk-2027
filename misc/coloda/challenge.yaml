@@ -1,0 +1,28 @@
+name: "Колода"
+author: "@Samovarchikk"
+category: misc
+description: |-
+  Дед оставил мне колоду перфокарт и сказал, что спрятал в ней послание. Чтобы прочитать его, придётся восстановить старую программу и разобраться. Помогите узнать, что дед хотел мне сказать.
+
+  **Формат флага:** `SSL_CTF{}`
+
+  ---
+
+  Grandpa left me a deck of punched cards and said he'd hidden a message in it. To read it, I'll have to reconstruct the old program and figure out how it works. Help me find out what Grandpa wanted to tell me.
+
+  **Flag format:** `SSL_CTF{}`
+
+
+flags:
+  - "SSL_CTF{D3d_pr0ud_0f_y0u}"
+solution: writeup.md
+state: hidden
+version: "0.1"
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  minimum: 100
+  decay: 80
+  function: logarithmic

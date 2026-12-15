@@ -1,0 +1,60 @@
+services:
+  task:
+    image: orbita:latest
+    pull_policy: build
+    build: .
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      SEED_LIVE: "0"
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: orbita
+      CLICKHOUSE_PASSWORD: orbita_dev
+      CLICKHOUSE_DB: orbita
+      FLAG: "${FLAG:-SSL_CTF{typ3d_rpc_r3hydr4t10n_g4dg3t_p4st_th3_w4f}}"
+    volumes:
+      - app_secrets:/data
+    ports:
+      - "${PORT:-17872}:8080"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: 48M
+        reservations:
+          cpus: "0.025"
+          memory: 32M
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    environment:
+      CLICKHOUSE_DB: orbita
+      CLICKHOUSE_USER: orbita
+      CLICKHOUSE_PASSWORD: orbita_dev
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+      - ch_data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8123/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 640M
+        reservations:
+          cpus: "0.05"
+          memory: 256M
+
+volumes:
+  ch_data:
+  app_secrets:

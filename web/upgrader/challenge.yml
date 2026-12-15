@@ -1,0 +1,27 @@
+name: "Мусор дроп 2027"
+author: "@Dizzzskak"
+category: web
+description: |-
+  Наш стф подписали на мусор дропе теперь у нас есть партнерка!!! Ютубер от народа - FrameByFox
+
+  ---
+
+  Our CTF got signed up for a trash drop, and now we have a partnership!!! A YouTuber of the people — FrameByFox.
+value: 1000
+type: dynamic
+state: hidden
+
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+connection_info: "http://task.sslctf.ru:20011"
+
+flags:
+  - type: static
+    content: 'SSL_CTF{MuS0r_Dr0P_T1kT0k_Pr1m3}'
+    data: case_sensitive
+
+version: "0.1"

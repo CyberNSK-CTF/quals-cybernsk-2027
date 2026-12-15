@@ -1,0 +1,19 @@
+{
+  "name": "Kitty Ultimate",
+  "author": "kir1_t",
+  "category": "misc",
+  "description": "Генератор котиков прячет шесть частей секрета. Соберите коллекцию и разберитесь, что скрывают наградные PNG.\n\n---\n\nThe cat generator hides six parts of a secret. Build your collection and discover what the reward PNGs conceal.",
+  "value": 1000,
+  "type": "dynamic",
+  "extra": {
+    "initial": 1000,
+    "decay": 80,
+    "minimum": 100,
+    "function": "logarithmic"
+  },
+  "connection_info": "http://task.sslctf.ru:20012\nhttp://task.sslctf.ru:20013",
+  "flags": [
+    "SSL_CTF{c4t5_n33d_r34l_pr0gr355_7c9e42a1_user:1o36gf54k}"
+  ],
+  "version": "0.1"
+}

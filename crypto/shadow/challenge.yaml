@@ -1,0 +1,32 @@
+name: "Shadow"
+author: "@Dizzzskak"
+category: crypto
+description: |-
+  Я — тень. Ты в делулу.
+
+  У тебя только перехваченный артефакт — `instance.txt`. Внутри зашифрован флаг, и сам артефакт несёт правило, как его открыть: ответ собирается из его же строк.
+
+  Флаг имеет вид: `SSL_CTF{...}`.
+
+  ---
+
+  I'm the shadow. You're delulu.
+
+  All you have is an intercepted artifact, `instance.txt`. The flag is encrypted inside, and the artifact itself tells you how to unlock it. The answer is assembled from its own lines.
+
+  Flag format: `SSL_CTF{...}`.
+value: 1000
+type: dynamic
+
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+solution: writeup.md
+
+flags:
+  - SSL_CTF{d3lulu_4ur4_m1nu5}
+
+version: "0.2"

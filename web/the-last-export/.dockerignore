@@ -1,0 +1,14 @@
+**
+!app/
+!app/checkpoint/
+!app/checkpoint/**
+!app/renderer/
+!app/renderer/**
+!app/archive-reviewer/
+!app/archive-reviewer/**
+!app/requirements.txt
+!app/wsgi.py
+app/flag.txt
+app/restore-ticket.txt
+**/node_modules
+**/__pycache__

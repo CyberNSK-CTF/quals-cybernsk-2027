@@ -1,0 +1,58 @@
+services:
+  task:
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-orbita-task:dc599b0e
+    environment:
+      PORT: '8080'
+      SEED_LIVE: '0'
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: orbita
+      CLICKHOUSE_PASSWORD: orbita_dev
+      CLICKHOUSE_DB: orbita
+      FLAG: ${WHALE_FLAG:?WHALE_FLAG required}
+    volumes:
+    - app_secrets:/data
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 48M
+        reservations:
+          cpus: '0.025'
+          memory: 32M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    environment:
+      CLICKHOUSE_DB: orbita
+      CLICKHOUSE_USER: orbita
+      CLICKHOUSE_PASSWORD: orbita_dev
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: '1'
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    volumes:
+    - ch_data:/var/lib/clickhouse
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO-
+      - http://localhost:8123/ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 640M
+        reservations:
+          cpus: '0.05'
+          memory: 256M
+volumes:
+  ch_data: null
+  app_secrets: null
+version: '3.8'

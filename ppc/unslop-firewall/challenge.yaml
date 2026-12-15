@@ -1,0 +1,27 @@
+name: "Unslop Firewall"
+author: "@Dizzzskak"
+category: ppc
+description: |-
+  Решите 100 Captcha, что в этом трудного? Вы же не бот?
+
+  ---
+
+  Solve 100 CAPTCHAs. How hard can it be? You're not a bot, are you?
+
+value: 1000
+type: dynamic
+
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+connection_info: "http://task.sslctf.ru:20015"
+
+solution: writeup.md
+
+flags:
+  - SSL_CTF{hum4n_4ft3r_4ll_48770f749f429fb51b779e978aeeac3c}
+
+version: "0.1"

@@ -1,0 +1,25 @@
+name: "baby-pwn"
+author: "baby-line"
+category: bby
+description: |-
+  Консоль доступа «relay 7» просит представиться. Вас там ждут?
+
+  ---
+
+  The relay 7 access console asks you to identify yourself. Are you expected?
+
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20001"
+
+flags:
+    - SSL_CTF{r3turn2w1n}
+
+version: "0.1"

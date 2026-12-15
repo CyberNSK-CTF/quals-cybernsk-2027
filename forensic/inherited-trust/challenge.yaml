@@ -1,0 +1,30 @@
+name: "Inherited Trust"
+author: "@Dizzzskak"
+category: forensics
+description: |-
+  А теперь попробуйте себя в роли AppSec-инженера небольшого стартапа и выясните, что навертели разработчики нашего супер-B2B-SaaS.
+
+  В вашем распоряжении — дисковый образ сервера. Исследуйте систему и найдите флаг.
+
+  Формат флага: SSL_CTF{...}
+
+  ---
+
+  Try being an AppSec engineer at a small startup and find out what the developers of our super B2B SaaS have been up to.
+
+  You have a disk image of the server. Investigate the system and find the flag.
+
+  Flag format: SSL_CTF{...}
+value: 1000
+type: dynamic
+
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - "SSL_CTF{b947dea65c09e0246e6a14f87859bd23d71b14d34858303f}"
+
+version: "0.1"

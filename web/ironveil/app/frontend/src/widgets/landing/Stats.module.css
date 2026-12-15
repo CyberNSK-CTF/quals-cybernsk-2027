@@ -1,0 +1,38 @@
+.section {
+  padding-block: clamp(72px, 9vw, 140px);
+  background: var(--bg-elevated);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-8);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 1.6rem + 4.4vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.suffix {
+  font-size: 0.5em;
+  letter-spacing: -0.03em;
+  color: var(--text-muted);
+}
+
+.label {
+  max-width: 22ch;
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-12);
+  }
+}

@@ -1,0 +1,21 @@
+name: baby-forensics
+author: baby-line
+category: bby
+description: |-
+  В сети опять что-то передавали. Интересно, что на этот раз?
+
+  ---
+
+  Something was sent over the network again. What was it this time?
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - SSL_CTF{str34mr34ss3mbly}
+version: "0.1"

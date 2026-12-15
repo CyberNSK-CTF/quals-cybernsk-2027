@@ -1,0 +1,28 @@
+name: "Орбита"
+author: "@Dizzzskak"
+category: web
+description: |-
+  Наземная станция управления спутниками на связи. Кто сегодня за пультом?
+
+  ---
+
+  The satellite ground station is online. Who's at the controls today?
+
+value: 1000
+type: dynamic_docker
+state: hidden
+
+extra:
+  docker_image: stack:orbita
+  redirect_type: http
+  redirect_port: 8080
+  dynamic_score: 1
+  initial: 1000
+  decay: 80
+  minimum: 100
+
+connection_info: ""
+
+flags: []
+
+version: "0.1"

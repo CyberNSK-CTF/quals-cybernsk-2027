@@ -1,0 +1,34 @@
+name: The Last Export
+author: Данил
+category: web
+description: |-
+  Миграция завершена, отчёт зелёный, а нужной записи нет. Кажется, это был последний экспорт.
+
+  Используйте адрес и учётные данные, выданные организаторами.
+
+  ---
+
+  The migration is complete, the report is green, and the record you need is missing. Looks like that was the last export.
+
+  Use the address and credentials provided by the organizers.
+
+value: 1000
+type: dynamic_docker
+state: hidden
+extra:
+  docker_image: stack:the-last-export
+  redirect_type: http
+  redirect_port: 8080
+  dynamic_score: 1
+  initial: 1000
+  decay: 80
+  minimum: 100
+
+connection_info: ""
+files:
+  - files/archive-format.md
+flags:
+  - type: static
+    content: 'SSL_CTF{d3a1ad972ad8a3d1ef907761}'
+    data: case_sensitive
+version: '0.1'

@@ -1,0 +1,95 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.formSide {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--gutter) var(--space-6);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formWrap {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding-block: var(--space-12);
+}
+
+.legal {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-subtle);
+}
+
+.brandSide {
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(32px, 5vw, 72px);
+  margin: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--bg-elevated);
+}
+
+.brandInner {
+  width: 100%;
+  max-width: 560px;
+}
+
+.brandTitle {
+  font-size: clamp(2.5rem, 1rem + 3.4vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-10) 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-md);
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pointIcon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.statusCard {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.statusTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .root {
+    grid-template-columns: 1fr;
+  }
+
+  .brandSide {
+    display: none;
+  }
+}

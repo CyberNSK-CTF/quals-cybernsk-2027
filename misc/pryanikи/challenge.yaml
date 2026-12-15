@@ -1,0 +1,28 @@
+name: pryanikи
+author: kir1_t
+category: misc
+description: |-
+  С рабочей станции отправляли файл. Передачу успели перехватить, но исходное вложение не сохранилось. В вашем распоряжении только `dump.pcap`.
+
+  Восстановите переданный файл и выясните, что в нём спрятано.
+
+  Формат флага: `SSL_CTF{...}`.
+
+  ---
+
+  A workstation sent a file. The transfer was intercepted, but the original attachment is gone. All you have is `dump.pcap`.
+
+  Recover the transferred file and find out what's hidden inside.
+
+  Flag format: `SSL_CTF{...}`.
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+- SSL_CTF{1t_w0uld_th1s_1s_the_s0lut1on}
+version: '0.1'

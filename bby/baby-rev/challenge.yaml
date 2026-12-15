@@ -1,0 +1,21 @@
+name: baby-rev
+author: baby-line
+category: bby
+description: |-
+  Бинарник проверяет введённый флаг. Найдите флаг, который он примет. Формат: `SSL_CTF{...}`.
+
+  ---
+
+  The binary checks the flag you enter. Find a flag it accepts. Format: `SSL_CTF{...}`.
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - SSL_CTF{p3rmut3dx0r}
+version: "0.1"

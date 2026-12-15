@@ -1,0 +1,50 @@
+.root {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+}
+
+.tab {
+  position: relative;
+  padding-inline: 14px;
+  border-radius: var(--radius-full);
+  font-weight: 550;
+  color: var(--text-subtle);
+  transition: color 150ms ease;
+}
+
+.sm .tab {
+  height: 30px;
+  font-size: var(--text-xs);
+}
+
+.md .tab {
+  height: 38px;
+  font-size: var(--text-sm);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--text);
+  }
+}
+
+.active {
+  color: var(--text);
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-3);
+}
+
+.label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

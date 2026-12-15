@@ -1,0 +1,32 @@
+name: Последний шанс
+author: kir1_t
+category: reverse
+description: |-
+  После аварии последний сервер резервного копирования перестал выполнять восстановление. Администратор оставил собственную утилиту, но пароль от актуального снимка утрачен.
+
+  Сохранились копия диска сервера, утилита восстановления и зашифрованный снимок. Восстановите последнее сообщение из архива.
+
+  Формат флага: `SSL_CTF{...}`.
+
+  Если вы загружаете копию сервера, учётная запись ОС: `ubuntu`, пароль: `lastchance`.
+
+  ---
+
+  After an accident, the last backup server stopped restoring data. The administrator left behind a custom utility, but the password for the latest snapshot is gone.
+
+  A disk image of the server, the recovery utility, and an encrypted snapshot survived. Recover the last message from the archive.
+
+  Flag format: `SSL_CTF{...}`.
+
+  If you boot the server image, use the OS account `ubuntu` with password `lastchance`.
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - 'SSL_CTF{n0t_3v3ry_c0mm1t_surv1v3s_cf46eb09}'
+version: '0.1'

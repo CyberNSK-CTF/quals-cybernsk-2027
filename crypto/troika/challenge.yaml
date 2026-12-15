@@ -1,0 +1,22 @@
+name: "Troika"
+author: "elenoalf"
+category: crypto
+description: |-
+  Эх, тройка! Птица-тройка, кто тебя выдумал?
+
+  ---
+
+  Ah, troika! Swift as a bird, who dreamed you up?
+value: 1000
+type: dynamic
+
+extra:
+    initial: 1000
+    decay: 80
+    minimum: 100
+    function: logarithmic
+
+flags:
+    - SSL_CTF{l1n4l_m4773r5}
+
+version: "1.0"

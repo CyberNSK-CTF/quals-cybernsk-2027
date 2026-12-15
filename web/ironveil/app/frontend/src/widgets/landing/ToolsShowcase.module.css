@@ -1,0 +1,111 @@
+.section {
+  padding-block: clamp(64px, 9vw, 144px);
+  background: var(--bg-elevated);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.inner > div:first-child > div:first-child {
+  margin-bottom: var(--space-10);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6) var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.toolName {
+  font-weight: 600;
+  font-size: var(--text-lg);
+}
+
+.toolText {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.terminal {
+  border-radius: var(--radius-lg);
+  background: #030405;
+  overflow: hidden;
+  color-scheme: dark;
+}
+
+.screen {
+  min-height: 340px;
+  margin: 0;
+  padding: var(--space-8);
+  font-size: 14px;
+  line-height: 1.9;
+  color: #c9d1dd;
+  white-space: pre-wrap;
+}
+
+.line {
+  font-family: inherit;
+}
+
+.prompt {
+  color: #5df2c6;
+}
+
+.cmd {
+  color: #eef1f6;
+}
+
+.muted {
+  color: #6f788a;
+}
+
+.ok {
+  color: #4ade80;
+}
+
+.warn {
+  color: #fbbf24;
+}
+
+.fail {
+  color: #ff6b7a;
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #5df2c6;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .screen {
+    padding: var(--space-5);
+    font-size: 12px;
+  }
+}

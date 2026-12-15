@@ -1,0 +1,26 @@
+name: "Unknown System"
+author: "@Dizzzskak"
+category: reverse
+description: |-
+  Ты кто войн? Тебя как запустили?
+
+  Формат флага: `SSL_CTF{...}`.
+
+  ---
+
+  Who are you, warrior? How did they even launch you?
+
+  Flag format: `SSL_CTF{...}`.
+value: 1000
+type: dynamic
+
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - 'SSL_CTF{3lbrus_bundl3_1p_1s_th3_4ddr3ss_0f_th3_bundl3_n0t_th3_1nstruct10n}'
+
+version: '0.1'

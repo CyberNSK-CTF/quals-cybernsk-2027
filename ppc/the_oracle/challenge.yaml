@@ -1,0 +1,25 @@
+name: "The Oracle"
+author: "bhop_dynasty"
+category: ppc
+description: |-
+  За холстом живёт древняя сущность. Она видит то, что ты рисуешь, и отвечает образами. О чём она молчит?
+
+  ---
+
+  An ancient entity lives behind the canvas. It sees what you draw and answers in images. What is it keeping to itself?
+
+value: 100
+type: dynamic
+
+extra:
+    initial: 500
+    decay: 50
+    minimum: 100
+
+connection_info: "http://task.sslctf.ru:20016"
+
+flags:
+    - ssl_ctf{chr0m4t1c_r0s3tt4}
+    - SSL_CTF{chr0m4t1c_r0s3tt4}
+
+version: "0.1"

@@ -1,0 +1,27 @@
+name: "The Last Session"
+author: "_Evgen_"
+category: crypto
+description: |-
+  Станция Lorenz замолчала. Что осталось от её последнего сеанса?
+
+  ---
+
+  The Lorenz station has gone silent. What remains of its last session?
+
+value: 1000
+type: dynamic
+protocol: tcp
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20004"
+flags:
+  - type: static
+    content: "SSL_CTF{L0renz_p1n_l0ad_r3c0very_tw3lv3_ch4nn3ls_0ne_s3cr3t}"
+    data: case_sensitive
+solution: writeup/WRITEUP.md
+state: hidden
+version: "0.3"

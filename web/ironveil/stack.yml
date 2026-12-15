@@ -1,0 +1,142 @@
+version: '3.8'
+services:
+  task:
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-ironveil-task@sha256:1252f772b156333954a0436340e36cb64ec4efb160af97c9d8dcc2c8e6ccdcf7
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 12M
+        reservations:
+          cpus: '0.01'
+          memory: 8M
+      endpoint_mode: dnsrr
+    configs:
+    - source: swarm-nginx
+      target: /etc/nginx/nginx.conf
+  frontend:
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 24M
+        reservations:
+          cpus: '0.01'
+          memory: 16M
+      endpoint_mode: dnsrr
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-ironveil-frontend@sha256:4eeb7ff63822900204e9e5ba09e89305abf48b4c1e4fd5d5b8fd6e1bfe78cf43
+  user_service:
+    environment:
+      DATABASE_URL: postgresql+asyncpg://web1:web1@postgres:5432/web1
+      REDIS_URL: redis://redis:6379
+      FORWARDED_ALLOW_IPS: '*'
+      DOCS_ENABLED: 'true'
+      JWT_SECRET: c0d1797db32313b1a3cd6c355c1617bb6f4c08aa7d3d2c9201a02e8bc30943de
+      SERVICE_SECRET: 8d2b90f1a93255ad37c0729557ce240b72826807f3a9bf3943107a086d5e887a
+      SERVICE_NAME: user
+      SECURITY_SERVICE_URL: http://security_service:8000
+      FLAG_SERVICE_URL: http://flag_service:8000
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: wYj$$poND,927
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: 112M
+        reservations:
+          cpus: '0.05'
+          memory: 80M
+      endpoint_mode: dnsrr
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-ironveil-user_service@sha256:813533b8d4a247ee52f46f64b33a97e17550e16adb61cb37de6aef089666cff2
+  security_service:
+    environment:
+      DATABASE_URL: postgresql+asyncpg://web1:web1@postgres:5432/web1
+      DOCS_ENABLED: 'true'
+      STARTUP_DELAY: '60'
+      SERVICE_SECRET: 8d2b90f1a93255ad37c0729557ce240b72826807f3a9bf3943107a086d5e887a
+      SERVICE_NAME: security
+      TOTP_ISSUER: CTF2026
+      ADMIN_USERNAME: admin
+      ADMIN_TOTP_SECRET: BJCMZVTUE4OQ75XRW5GKI7X2GVNRQ46M
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 112M
+        reservations:
+          cpus: '0.025'
+          memory: 80M
+      endpoint_mode: dnsrr
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-ironveil-security_service@sha256:56087fe72058d0e089df27fdf2e8c9f060cf8349261706a0868c4e8e42cf8e35
+  flag_service:
+    environment:
+      DOCS_ENABLED: 'false'
+      SERVICE_SECRET: 8d2b90f1a93255ad37c0729557ce240b72826807f3a9bf3943107a086d5e887a
+      SERVICE_NAME: flag
+      FLAG: ${WHALE_FLAG:?WHALE_FLAG required}
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 64M
+        reservations:
+          cpus: '0.01'
+          memory: 48M
+      endpoint_mode: dnsrr
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-ironveil-flag_service@sha256:c1d94d7e3a7a840ae085d3d412dbb2b95c231367c50a31192190eebc3a3ba17d
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: web1
+      POSTGRES_PASSWORD: web1
+      POSTGRES_DB: web1
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U web1
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: '0.1'
+          memory: 64M
+        reservations:
+          cpus: '0.025'
+          memory: 64M
+      endpoint_mode: dnsrr
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    deploy:
+      resources:
+        limits:
+          cpus: '0.025'
+          memory: 12M
+        reservations:
+          cpus: '0.01'
+          memory: 8M
+      endpoint_mode: dnsrr
+    volumes:
+    - redis_data:/data
+  node_exporter:
+    command:
+    - --collector.textfile.directory=/textfile
+    deploy:
+      resources:
+        limits:
+          cpus: '0.05'
+          memory: 24M
+        reservations:
+          cpus: '0.01'
+          memory: 16M
+      endpoint_mode: dnsrr
+    image: registry.sslctf.ru/tasks/qualifiers-2027/web-ironveil-node_exporter@sha256:cf98307c3e9ab4f158c8783609a8bacb660d7b8b70ea14912bfd6848e60f3e84
+volumes:
+  postgres_data: null
+  redis_data: null
+configs:
+  swarm-nginx:
+    file: ./swarm-nginx.conf

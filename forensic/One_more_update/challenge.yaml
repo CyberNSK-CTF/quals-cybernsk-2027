@@ -1,0 +1,29 @@
+name: "Очередное обновление"
+author: "samovarchikk"
+category: forensics
+description: |-
+  «Пупа опять что-то обновил — теперь Астра не загружается. Как мне её бекапнуть?»
+
+  После обновления рабочая станция перестала загружаться, а проверка резервной копии — проходить. Попытки администратора всё исправить только запутали ситуацию.
+
+  ---
+
+  “Pupa updated something again, and now Astra won't boot. How do I back it up?”
+
+  After an update, the workstation stopped booting and its backup failed verification. The administrator's attempts to fix it only made things more confusing.
+
+
+value: 1000
+type: dynamic
+flags:
+  - "SSL_CTF{f4ac7_a$t7a_l1n0x_1h8te_1t}"
+solution:
+  path: writeup.md
+  state: hidden
+version: "0.1"
+
+extra:
+  initial: 1000
+  minimum: 100
+  decay: 80
+  function: logarithmic

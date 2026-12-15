@@ -1,0 +1,35 @@
+name: "Кому я звонил?"
+author: "samovarchikk"
+category: forensics
+description: |-
+  Две оцифровки одной катушки собраны из фрагментов. Восстановите исходный порядок звонков и определите адресата последнего. Перед каждым звонком техник набирал контрольное 1590#.
+
+  Формат флага и правило его расчёта приведены в README архива.
+
+  ---
+
+  Two digitizations of the same reel were assembled from fragments. Reconstruct the original call order and identify who received the last call. Before each call, the technician dialed `1590#` as a control sequence.
+
+  The archive's README explains the flag format and how to calculate it.
+
+value: 1000
+type: dynamic
+attempts: 12
+
+flags:
+  - type: static
+    content: "SSL_CTF{stas_klepov_d130fd19ddf5c718fd5c2ef4}"
+    data: case_sensitive
+
+solution:
+  path: writeup.md
+  state: hidden
+
+state: hidden
+version: "0.1"
+
+extra:
+  initial: 1000
+  minimum: 100
+  decay: 80
+  function: logarithmic

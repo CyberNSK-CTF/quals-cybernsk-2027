@@ -1,0 +1,30 @@
+name: "The Dark Citadel"
+author: "bhop_dynasty"
+category: reverse
+description: |-
+  Забытая игра из глубин цитадели. Внутри скрыто нечто, но завеса скрывает истину.
+
+  Игра подключается к серверу — без него не продвинуться.
+
+  ---
+
+  A forgotten game from the depths of the citadel. Something lies hidden within, and a veil conceals the truth.
+
+  The game connects to a server. You'll need that connection to progress.
+value: 1000
+type: dynamic_docker
+
+extra:
+    docker_image: stack:obsidian7
+    redirect_type: direct
+    redirect_port: 7335
+    dynamic_score: 1
+    initial: 1000
+    decay: 80
+    minimum: 100
+
+connection_info: ""
+
+flags: []
+
+version: "0.1"

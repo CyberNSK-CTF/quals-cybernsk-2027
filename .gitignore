@@ -1,0 +1,11 @@
+
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+
+vcd.log
+vcd_cli_error.log
+vcd_sdk.log

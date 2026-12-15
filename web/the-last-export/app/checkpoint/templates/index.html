@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf1f2">
+    <title>Checkpoint | Backup service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='controls.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Checkpoint navigation">
+        <a class="brand" href="/" aria-label="Checkpoint home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <path d="M7 5.5h12l6 6V26H7z" />
+              <path d="M19 5.5v6h6M11 17h10M11 21h7" />
+            </svg>
+          </span>
+          <span class="brand-name">Checkpoint<small>Backup service</small></span>
+        </a>
+
+        <nav id="view-nav" class="tabs" aria-label="Workspace views" hidden>
+          <button class="tab active" type="button" data-view="jobs-view">Backup jobs</button>
+          <button class="tab" type="button" data-view="analytics-view">Analytics</button>
+          <button class="tab" type="button" data-view="archive-view">Archive intake</button>
+          <button class="tab" type="button" data-view="recovery-view">Recovery</button>
+          <button class="tab" type="button" data-view="events-view">Activity</button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <span class="sidebar-indicator" aria-hidden="true"></span>
+          <span>EU-WEST-2</span>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-context"><span class="context-mark" aria-hidden="true"></span><span>Backup service</span></div>
+          <div class="topbar-right">
+            <span class="service-state"><i></i>Service online</span>
+            <span id="account-name" class="account-name" aria-live="polite"></span>
+            <button id="logout" class="quiet-button" type="button" hidden>Sign out</button>
+          </div>
+        </header>
+
+        <main>
+          <section id="login-panel" class="login-panel" aria-labelledby="login-title">
+            <div class="login-art" aria-hidden="true">
+              <svg class="archive-cabinet" viewBox="0 0 360 280" focusable="false">
+                <path class="cabinet-outline" d="M48 40h264v196H48z" />
+                <path class="cabinet-top" d="M48 40h264v18H48z" />
+                <path class="drawer-line" d="M48 104h264M48 170h264" />
+                <path class="drawer-face" d="M68 67h224v27H68zM68 119h224v41H68zM68 185h224v31H68z" />
+                <path class="drawer-label" d="M86 78h67M86 130h92M86 142h57M86 196h82" />
+                <path class="drawer-pull" d="M250 80h22M250 139h22M250 198h22" />
+                <path class="cabinet-feet" d="M65 236v10M295 236v10" />
+                <path class="cabinet-floor" d="M32 246h296" />
+                <path class="archive-tab" d="M208 119h54v12h-54z" />
+              </svg>
+              <div class="login-art-caption"><span>Archive records</span><span class="caption-rule"></span></div>
+            </div>
+            <div class="login-content">
+              <div class="eyebrow">Secure archive service</div>
+              <h1 id="login-title">Your backup workspace</h1>
+              <p class="muted">Sign in to manage archive jobs and recovery points.</p>
+              <form id="login-form" class="login-form">
+                <label>Account<input name="username" autocomplete="username" value="player" required></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" value="checkpoint" required></label>
+                <button class="primary-button" type="submit">Sign in <span aria-hidden="true">&#8594;</span></button>
+                <p class="form-error" id="login-error" role="alert"></p>
+              </form>
+            </div>
+          </section>
+
+          <div id="workspace" hidden>
+            <section class="page-heading">
+              <div><h1 id="page-title">Backup overview</h1></div>
+              <button id="new-backup-top" class="primary-button" type="button"><span aria-hidden="true">+</span> New backup</button>
+            </section>
+
+            <section class="metrics" aria-label="Workspace summary">
+              <div class="metric"><span class="metric-label">Backup jobs</span><strong id="job-count">0</strong><span class="metric-note">in this workspace</span></div>
+              <div class="metric"><span class="metric-label">Recovery points</span><strong id="checkpoint-count">0</strong><span class="metric-note">available to restore</span></div>
+              <div class="metric"><span class="metric-label">Key epoch</span><strong id="key-epoch" class="metric-code">--</strong><span class="metric-note">active encryption context</span></div>
+              <div class="metric"><span class="metric-label">Worker</span><strong class="worker-ready"><i></i>Ready</strong><span class="metric-note">background processing</span></div>
+            </section>
+
+            <section id="jobs-view" class="view active-view" aria-label="Backup jobs">
+              <div class="view-heading"><div><h2>Recent jobs</h2><p class="muted">Encrypted archive history</p></div><button class="secondary-button" id="refresh-jobs" type="button">Refresh</button></div>
+              <div class="table-scroll"><table><thead><tr><th>Job</th><th>Status</th><th>Size</th><th>Created</th><th>Archive / report</th></tr></thead><tbody id="jobs-table"></tbody></table></div>
+              <div id="empty-jobs" class="empty-state" hidden>No backup jobs yet. Create an archive to get started.</div>
+              <div class="lower-grid">
+                <section class="plain-section"><div class="section-title"><div><h2>New backup</h2></div></div>
+                  <form id="job-form" class="stack-form">
+                    <label>Archive name<input name="label" maxlength="640" value="weekly-snapshot" required></label>
+                    <label>Document contents<textarea name="content" rows="5" maxlength="32000">Quarterly records&#10;Created for secure off-site storage.</textarea></label>
+                    <div class="form-footer"><span class="muted">Plain text is packaged as an archive.</span><button class="primary-button" type="submit">Create backup</button></div>
+                    <p class="form-error" id="job-error" role="alert"></p>
+                  </form>
+                </section>
+                <section class="plain-section format-note"><h2>Archive format</h2><p>Archives use AES-256-GCM. The public header contains the format identifier, 12-byte nonce and encrypted payload length.</p><a href="/api/format" target="_blank" rel="noreferrer">View format specification <span aria-hidden="true">&#8599;</span></a></section>
+              </div>
+            </section>
+
+            <section id="analytics-view" class="view" aria-label="Analytics">
+              <div class="view-heading"><div><h2>Job analytics</h2><p class="muted">Sort workspace activity</p></div></div>
+              <form id="analytics-form" class="sort-form"><label for="sort-expression">Sort expression</label><div class="sort-input"><input id="sort-expression" name="sort" value="id" spellcheck="false" autocomplete="off"><button class="secondary-button" type="submit">Apply</button></div><p class="form-error" id="analytics-error" role="alert"></p></form>
+              <div class="table-scroll"><table><thead><tr><th>Job</th><th>Status</th><th>Document size</th><th>Created</th></tr></thead><tbody id="analytics-table"></tbody></table></div>
+            </section>
+
+            <section id="archive-view" class="view" aria-label="Archive intake">
+              <div class="view-heading"><div><h2>Archive intake</h2><p class="muted">Preview a legacy TAR before worker recovery.</p></div></div>
+              <form id="archive-import-form" class="stack-form import-form">
+                <label for="archive-file">Archive file<input id="archive-file" name="archive" type="file" accept=".tar,application/x-tar" required></label>
+                <div class="form-footer"><span class="muted">Maximum size: 32 KB</span><button class="primary-button" type="submit">Preview archive</button></div>
+                <p id="archive-import-result" class="form-error" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section id="recovery-view" class="view" aria-label="Recovery points">
+              <div class="view-heading"><div><h2>Recovery points</h2><p class="muted">Worker snapshots and restore access</p></div><div class="heading-actions"><button id="create-checkpoint" class="secondary-button" type="button">Save recovery point</button><button id="refresh-recovery" class="secondary-button" type="button">Refresh</button></div></div>
+              <div id="created-checkpoint" class="credential-reveal" aria-live="polite" hidden></div>
+              <div class="table-scroll"><table><thead><tr><th>Checkpoint</th><th>Owner</th><th>Key epoch</th><th>Created</th></tr></thead><tbody id="checkpoints-table"></tbody></table></div>
+              <section class="restore-section"><div><h2>Restore worker state</h2><p class="muted">Restore a saved point when the worker has no queued jobs.</p></div>
+                <form id="restore-form" class="restore-form"><label>Checkpoint ID<input name="checkpoint_id" required autocomplete="off"></label><label>Recovery token<input name="recovery_token" required autocomplete="off"></label><button class="warning-button" type="submit">Restore checkpoint</button><p class="form-error" id="restore-error" role="alert"></p></form>
+              </section>
+            </section>
+
+            <section id="events-view" class="view" aria-label="Worker activity">
+              <div class="view-heading"><div><h2>Worker activity</h2><p class="muted">Recent processing and recovery events</p></div><button id="refresh-events" class="secondary-button" type="button">Refresh</button></div>
+              <div class="table-scroll"><table><thead><tr><th>Event</th><th>Job</th><th>Checkpoint</th><th>Key epoch</th><th>Time</th></tr></thead><tbody id="events-table"></tbody></table></div>
+            </section>
+          </div>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

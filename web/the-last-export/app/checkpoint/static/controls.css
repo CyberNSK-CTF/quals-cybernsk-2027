@@ -1,0 +1,43 @@
+#archive-import-result:not(.form-error) {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.credential-reveal {
+  margin: 0 0 18px;
+  padding: 15px 18px;
+  border: 1px solid #cadcda;
+  border-left: 2px solid var(--signal);
+  background: #f4f8f7;
+  color: #365456;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.credential-reveal code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.credential-reveal strong {
+  margin-right: 7px;
+  font-weight: 550;
+}
+
+@media (max-width: 520px) {
+  #recovery-view > .view-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .heading-actions { flex-wrap: wrap; }
+}

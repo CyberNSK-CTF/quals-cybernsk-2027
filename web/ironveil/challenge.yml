@@ -1,0 +1,29 @@
+name: "Second Factor"
+author: "martoy"
+category: web
+description: |-
+  Знакомый вкатился в IronVeil — 2FA, zero-trust, всё по красоте. Правда половину бэкенда Copilot дописывал в ночь перед демо инвесторам.
+
+  ---
+
+  A friend joined IronVeil. Two-factor authentication, zero trust, the works. Copilot did finish half the backend the night before the investor demo, though.
+
+value: 1000
+type: dynamic_docker
+state: hidden
+
+
+extra:
+    docker_image: stack:ironveil
+    redirect_type: http
+    redirect_port: 80
+    dynamic_score: 1
+    initial: 1000
+    decay: 80
+    minimum: 100
+
+connection_info: ""
+
+flags: []
+
+version: "0.1"

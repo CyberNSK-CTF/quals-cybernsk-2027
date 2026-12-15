@@ -1,0 +1,16 @@
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: hsl(var(--h) 45% 82%);
+  background: hsl(var(--h) 25% 22%);
+}
+
+[data-theme='light'] .avatar {
+  color: hsl(var(--h) 50% 25%);
+  background: hsl(var(--h) 40% 88%);
+}

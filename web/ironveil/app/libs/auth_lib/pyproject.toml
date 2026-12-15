@@ -1,0 +1,20 @@
+[project]
+name = "auth-lib"
+version = "0.1.0"
+description = "CTF2026 shared authorization library"
+authors = [
+    {name = "Martoy2",email = "alexdobrinovad@gmail.com"}
+]
+requires-python = ">=3.14,<4.0"
+dependencies = [
+    "fastapi (>=0.157.0,<0.159.0)",
+    "pyjwt (>=2.15.1,<3.0.0)",
+    "httpx (>=0.28.1,<0.29.0)"
+]
+
+[tool.poetry]
+packages = [{include = "auth_lib"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

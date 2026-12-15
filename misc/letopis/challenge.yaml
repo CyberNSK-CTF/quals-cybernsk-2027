@@ -1,0 +1,20 @@
+name: "Летопись"
+author: samovarchikk 
+category: misc
+description: |-
+  Во время раскопок в Сибири мы нашли следы наших предков. Помогите понять, что они хотели нам передать.
+
+  ---
+
+  During excavations in Siberia, we found traces left by our ancestors. Help us understand what they were trying to tell us.
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+connection_info: "http://task.sslctf.ru:20014"
+flags:
+  - "SSL_CTF{$$$$_p0$a4u1$4a_0t$h4e4a1_m1n1a}"
+version: "0.1"

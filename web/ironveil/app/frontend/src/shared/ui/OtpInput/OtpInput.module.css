@@ -1,0 +1,69 @@
+.root {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: text;
+  caret-color: transparent;
+}
+
+.cells {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 12vw, 52px);
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform var(--dur-2) var(--ease-out-quart);
+}
+
+.filled {
+  background: var(--surface-3);
+}
+
+.active {
+  border-color: var(--text-muted);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.gap {
+  margin-left: var(--space-3);
+}
+
+.caret {
+  width: 2px;
+  height: 26px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.input:disabled + .cells {
+  opacity: 0.5;
+}

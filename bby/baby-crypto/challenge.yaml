@@ -1,0 +1,22 @@
+name: baby-crypto
+author: baby-line
+category: bby
+description: |-
+  Вам достались открытый ключ и зашифрованное послание. Прочитаете?
+
+  ---
+
+  You found a public key and an encrypted message. Can you read it?
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - SSL_CTF{kn0wnf4ct0r5}
+
+version: "0.1"

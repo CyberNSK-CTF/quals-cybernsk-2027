@@ -1,0 +1,35 @@
+name: "Рюкзак"
+author: "@Dizzzskak"
+category: ppc
+description: |-
+  Я — рюкзак. Я тебя могну, м-м-могну.
+
+  В рюкзаке только `instance.txt`: веса, цель и зашифрованный флаг. Собери набор предметов, который тянет ровно в цель, — и флаг раскроется офлайн; туда же, в сервис, сдавай ответ.
+
+  Формат флага: `SSL_CTF{...}`.
+
+  ---
+
+  I'm a backpack. I-I can carry you.
+
+  All you have in your backpack is `instance.txt`, which contains the weights, the target, and the encrypted flag. Pick a set of items that adds up to the exact target to reveal the flag offline. Submit your answer to the service.
+
+  Flag format: `SSL_CTF{...}`.
+value: 1000
+type: dynamic
+protocol: tcp
+
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+connection_info: "nc task.sslctf.ru 20007"
+
+solution: writeup.md
+
+flags:
+  - SSL_CTF{y4_t3by4_m0gnu_4nl4k}
+
+version: "0.2"

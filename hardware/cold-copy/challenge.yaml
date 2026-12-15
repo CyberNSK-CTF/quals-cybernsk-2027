@@ -1,0 +1,27 @@
+name: "Холодная копия"
+author: "Vladislav K"
+category: hardware
+description: |-
+  Контроллер CC-4 пережил сбой и прислал аварийный отчёт. Только с пакетом `0x17` какая-то неразбериха. Что он отправил?
+
+  ---
+
+  The CC-4 controller crashed and sent an incident report. Packet `0x17` is a bit of a mystery. What did it send?
+
+value: 1000
+type: dynamic
+extra:
+  initial: 1000
+  decay: 80
+  minimum: 100
+  function: logarithmic
+
+flags:
+  - SSL_CTF{0d3a2102160d3583d0e41f1d9ed0a3b5}
+
+solution:
+  path: writeup.md
+  state: hidden
+
+state: hidden
+version: "0.1"
